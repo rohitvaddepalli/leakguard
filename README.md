@@ -11,19 +11,36 @@ A fast, 100% offline Git pre-commit hook written in Rust that blocks commits con
 
 ## Installation
 
-### Install from source
+### Option 1: Pre-built Binaries (No Rust Required)
 
-The source install needs Rust/Cargo and Git. Install Rust from [rustup.rs](https://rustup.rs), then use the repository URL shown on the project's GitHub page:
+1. Download the archive for your platform from the [GitHub Releases](https://github.com/rohitvaddepalli/leakguard/releases) page:
+   - **Linux (x86_64):** `leakguard-x86_64-unknown-linux-gnu.tar.gz`
+   - **macOS (Apple Silicon):** `leakguard-aarch64-apple-darwin.tar.gz`
+   - **macOS (Intel):** `leakguard-x86_64-apple-darwin.tar.gz`
+   - **Windows (x86_64):** `leakguard-x86_64-pc-windows-msvc.zip`
+2. Extract the archive and move `leakguard` (or `leakguard.exe` on Windows) into a folder on your `PATH`:
+   - **macOS / Linux / WSL:**
+     ```bash
+     tar -xzf leakguard-*.tar.gz
+     sudo mv leakguard /usr/local/bin/
+     ```
+   - **Windows (PowerShell):** Extract the `.zip` and add the folder containing `leakguard.exe` to your User `PATH`.
+
+### Option 2: Install from Source (Requires Rust & Git)
+
+If you have Rust installed (from [rustup.rs](https://rustup.rs)):
+
+```bash
+cargo install --git https://github.com/rohitvaddepalli/leakguard.git
+```
+
+Or clone and install locally:
 
 ```bash
 git clone https://github.com/rohitvaddepalli/leakguard.git
 cd leakguard
 cargo install --path .
 ```
-
-You can also download and extract the repository ZIP from GitHub, open a terminal in the extracted `leakguard` folder, and run `cargo install --path .`.
-
-> The repository URL in `Cargo.toml` and this README must be replaced with the actual public GitHub URL before publishing. A prebuilt installer (no Rust required) can be added with release binaries after that URL and supported platforms are confirmed.
 
 Verify the install from any terminal:
 
