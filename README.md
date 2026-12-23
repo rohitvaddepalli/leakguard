@@ -16,7 +16,7 @@ A fast, 100% offline Git pre-commit hook written in Rust that blocks commits con
 The source install needs Rust/Cargo and Git. Install Rust from [rustup.rs](https://rustup.rs), then use the repository URL shown on the project's GitHub page:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/rohitvaddepalli/leakguard.git
 cd leakguard
 cargo install --path .
 ```

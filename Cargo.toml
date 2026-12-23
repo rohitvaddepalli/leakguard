@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "A fast, offline Git pre-commit hook that blocks commits containing API keys, tokens, or passwords."
-repository = "https://github.com/example/leakguard"
+repository = "https://github.com/rohitvaddepalli/leakguard.git"
 keywords = ["git", "security", "secrets", "pre-commit", "cli"]
 categories = ["command-line-utilities", "development-tools"]
 
