@@ -1,7 +1,5 @@
 use std::process::ExitCode;
 
-use clap::Parser;
-
 use leakguard::cli::Cli;
 use leakguard::Outcome;
 

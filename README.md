@@ -11,20 +11,28 @@ A fast, 100% offline Git pre-commit hook written in Rust that blocks commits con
 
 ## Installation
 
-### Option 1: Pre-built Binaries (No Rust Required)
+### Option 1: Quick Install (Pre-built Binary, No Rust Required — Fastest)
 
-1. Download the archive for your platform from the [GitHub Releases](https://github.com/rohitvaddepalli/leakguard/releases) page:
-   - **Linux (x86_64):** `leakguard-x86_64-unknown-linux-gnu.tar.gz`
-   - **macOS (Apple Silicon):** `leakguard-aarch64-apple-darwin.tar.gz`
-   - **macOS (Intel):** `leakguard-x86_64-apple-darwin.tar.gz`
-   - **Windows (x86_64):** `leakguard-x86_64-pc-windows-msvc.zip`
-2. Extract the archive and move `leakguard` (or `leakguard.exe` on Windows) into a folder on your `PATH`:
-   - **macOS / Linux / WSL:**
-     ```bash
-     tar -xzf leakguard-*.tar.gz
-     sudo mv leakguard /usr/local/bin/
-     ```
-   - **Windows (PowerShell):** Extract the `.zip` and add the folder containing `leakguard.exe` to your User `PATH`.
+**macOS / Linux / WSL:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/rohitvaddepalli/leakguard/main/install.sh | sh
+```
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/rohitvaddepalli/leakguard/main/install.ps1 | iex
+```
+
+**Or with `cargo-binstall`:**
+```bash
+cargo binstall --git https://github.com/rohitvaddepalli/leakguard.git leakguard
+```
+
+You can also download archives manually from the [GitHub Releases](https://github.com/rohitvaddepalli/leakguard/releases) page:
+- **Linux (x86_64):** `leakguard-x86_64-unknown-linux-gnu.tar.gz`
+- **macOS (Apple Silicon):** `leakguard-aarch64-apple-darwin.tar.gz`
+- **macOS (Intel):** `leakguard-x86_64-apple-darwin.tar.gz`
+- **Windows (x86_64):** `leakguard-x86_64-pc-windows-msvc.zip`
 
 ### Option 2: Install from Source (Requires Rust & Git)
 

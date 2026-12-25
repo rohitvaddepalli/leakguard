@@ -62,19 +62,40 @@ pub fn run(cli: Cli) -> Result<Outcome, LeakguardError> {
 
 #[cfg(test)]
 mod tests {
-    use clap::Parser;
+    use std::path::PathBuf;
 
     use super::*;
 
     #[test]
     fn parses_scan_staged_and_install() {
         let staged = Cli::try_parse_from(["leakguard", "scan", "--staged"]);
-        assert!(staged.is_ok());
+        assert_eq!(
+            staged,
+            Ok(Cli {
+                command: Command::Scan {
+                    staged: true,
+                    path: PathBuf::from("."),
+                }
+            })
+        );
 
         let scan_dir = Cli::try_parse_from(["leakguard", "scan", "src"]);
-        assert!(scan_dir.is_ok());
+        assert_eq!(
+            scan_dir,
+            Ok(Cli {
+                command: Command::Scan {
+                    staged: false,
+                    path: PathBuf::from("src"),
+                }
+            })
+        );
 
         let install = Cli::try_parse_from(["leakguard", "install"]);
-        assert!(install.is_ok());
+        assert_eq!(
+            install,
+            Ok(Cli {
+                command: Command::Install,
+            })
+        );
     }
 }
